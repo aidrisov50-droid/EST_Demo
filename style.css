@@ -1,0 +1,187 @@
+﻿@font-face {
+  font-family: Manrope;
+  src: url(assets/latin.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(assets/cyrillic.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+400-45F, U+490-491, U+2116;
+}
+* { box-sizing: border-box }
+:root { --ink:#082945; --lime:#bbf269; --line:1px solid #ffffff8f }
+body { margin:0; color:var(--ink); font:500 16px/1.5 Manrope,sans-serif }
+h1,h2,p,ul { margin:0; padding:0 }
+img { display:block }
+a { color:inherit; text-decoration:none }
+button { cursor:pointer; color:inherit; padding:0; background:none }
+header,nav,.user,.account,.controls,.slider,.video,.label,.contacts,.legal a,#suppliers {
+  display:flex;
+  align-items:center;
+}
+header {
+  position:absolute; inset:0 0 auto; z-index:2;
+  height:100px; padding:0.906px 5.208333vw 0; gap:23.0104167vw;
+  color:white; background:#f8ecf224; backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff4f; font-size:15px; white-space:nowrap;
+}
+.logo { width:53px; height:52px; object-fit:cover }
+nav { gap:min(2.198vw,42.2px) }
+.user { gap:30.72px }
+.account { border:var(--line); border-radius:40px; gap:12px; padding:12px 21px }
+.account>span { width:117.91px }
+.account span span,.legal div span { position:relative; top:-.75px; display:block }
+section,footer { padding-inline:6vw }
+.hero {
+  position:relative; isolation:isolate; display:flex; align-items:center;
+  height:max(750px,56.25vw); padding-block:118px 120px;
+  color:white; background:#153551;
+}
+.photo,.shade { position:absolute; inset:0; width:100%; height:100%; z-index:-1; object-fit:cover }
+.shade {
+  background:linear-gradient(90deg,rgba(2,27,51,.74),rgba(4,32,55,.59) 40%,rgba(4,32,55,0) 73%),
+    linear-gradient(180deg,rgba(2,28,56,.6),rgba(2,28,56,0) 31%,rgba(2,28,56,0) 64%,rgba(1,28,56,.686));
+}
+.intro { display:grid; gap:22.1px }
+.label { gap:10px; text-transform:uppercase; letter-spacing:1.43px; font-size:13px; font-weight:700 }
+h1 { font-size:clamp(54px,5.520833vw,106px); letter-spacing:-.052em; line-height:1.0399434 }
+.lead { width:min(700px,88vw); padding:.89px 0 12.9px; color:#f2f7ff; font-size:clamp(18px,1.302083vw,25px); line-height:1.48 }
+.lead p,.description p,h2 span { display:block; width:fit-content }
+.cta {
+  display:flex; width:fit-content; align-items:center; gap:32px; border-radius:50px;
+  padding:11px 12px 11px 26px; background:var(--lime); color:var(--ink); font-weight:700;
+}
+.cta i,.circle { display:grid; place-items:center; border-radius:50% }
+.cta i { width:39px; height:39px; background:var(--ink) }
+.cta i span { width:21px; height:21px; background:center no-repeat url(assets/cta.svg) }
+.circle { width:52px; height:52px; border:var(--line); flex:none }
+.controls { position:absolute; bottom:40px; inset-inline:6%; justify-content:space-between }
+.slider { gap:10px; font-size:15px }
+.count { padding-left:17px }
+.track { width:94px; height:2px; background:#ffffff54 }
+.track span { display:block; width:33.3333%; height:100%; background:var(--lime) }
+.slider>span:last-child { color:#dfebf7; font-size:14px }
+.down { position:absolute; left:50%; transform:translateX(-50%); font-size:13px; text-align:center; white-space:nowrap }
+.down img { margin:4px auto 0 }
+.video { gap:16px; font-weight:700 }
+#about,#cargo { padding-block:min(6.510417vw,125px) }
+#about { min-height:41.666667vw }
+.heading { display:grid; grid-template-columns:24% 1fr; gap:5vw }
+.heading>div:first-child { padding-top:12px }
+.label i { width:10px; height:10px; background:#80c637; border-radius:50% }
+.heading .label span { position:relative; top:-.75px }
+h2 { font-size:clamp(38px,4vw,76.8px); font-weight:500; line-height:1.069948; letter-spacing:-.05em }
+h2 span { position:relative; top:-.75px }
+.description { max-width:1032px; margin-top:24px; font-size:clamp(17px,1.25vw,24px); color:#496175 }
+.cards,.facts { display:grid; grid-auto-columns:1fr; grid-auto-flow:column; gap:2vw; margin-top:min(3.125vw,60px) }
+.facts { list-style:none }
+.facts li { padding-top:24px; border-top:1px solid #b2c7d4 }
+strong { display:block; font-size:clamp(44px,4.895833vw,94px); letter-spacing:-.06em }
+#cargo { background:#eff5f8 }
+.cards a {
+  isolation:isolate; position:relative; overflow:hidden; border-radius:24px;
+  display:flex; align-items:flex-end; justify-content:space-between; aspect-ratio:825.63/625.45;
+  padding:2.5vw; color:white; font-size:clamp(28px,2.697917vw,51.8px);
+  line-height:1.100386; letter-spacing:-.04004em;
+}
+#suppliers { justify-content:space-between; min-height:clamp(200px,15.625vw,300px) }
+footer { background:var(--ink); color:white; padding-block:65px 34px; display:grid; gap:37.8px }
+.contacts { justify-content:space-between; font-size:clamp(24px,2vw,38.4px) }
+address { color:#d4deea; font-style:normal }
+.legal {
+  border-top:1px solid #ffffff40; padding-top:25px; display:grid;
+  grid-template-columns:14.294% 24.31% auto; justify-content:space-between;
+  color:#c6d5e0; font-size:13px; white-space:nowrap;
+}
+.legal a { gap:12px }
+nav a:hover,footer a:hover,.video:hover { color:var(--lime) }
+.cta:hover { background:#a7e84a }
+a:hover .circle,.circle:hover,.account:hover { border-color:var(--lime) }
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  a,.circle { transition:color .2s,background-color .2s,border-color .2s }
+  .track span { transition:width .25s }
+}
+@media (max-width:1918px) {
+  header { gap:0; justify-content:space-between }
+}
+@media (max-width:1440px) {
+  .description br { display:none }
+  .legal { grid-template-columns:auto auto auto }
+}
+@media (max-width:940px) {
+  header { flex-wrap:wrap; height:auto; padding:14px 6vw; row-gap:12px }
+  nav { order:1; width:100%; justify-content:space-between }
+  .hero { height:max(730px,100svh); padding-top:155px }
+  .down { display:none }
+  .heading { grid-template-columns:1fr; gap:24px }
+  .heading>div:first-child { padding:0 }
+  .cards a { min-height:270px; aspect-ratio:auto }
+  .cards .circle { width:40px; height:40px }
+  .contacts { font-size:21px }
+}
+@media (max-width:760px) {
+  .cards,.facts { grid-auto-flow:row; gap:20px; margin-top:36px }
+  .cards a { padding:24px; aspect-ratio:auto; height:max(240px,66.67vw); font-size:clamp(24px,6.6vw,36px) }
+  .facts li { padding-top:12px }
+  #about,#cargo,footer { padding-block:56px }
+  #suppliers { flex-direction:column; align-items:start; gap:32px; padding-block:48px }
+  .contacts,.legal { display:flex; flex-direction:column; align-items:start; gap:14px }
+  .contacts { position:relative }
+  .contacts .circle { position:absolute; right:0; top:0 }
+  .video { font-size:0; gap:0 }
+  .track { width:clamp(32px,12vw,80px) }
+  .count { padding-left:0 }
+  h1 { font-size:10vw }
+  h2 { font-size:min(9vw,38px) }
+  .lead br { display:none }
+  .user { gap:12px }
+  .account { padding:9px 12px; gap:6px }
+  nav { font-size:clamp(11px,3.2vw,15px); gap:0 }
+  .controls { bottom:26px }
+  .hero .photo { object-position:62% center }
+  .hero .shade { background:linear-gradient(90deg,#021b33d9,#04203755) }
+}
+@media (max-width:370px) {
+  .circle { width:42px; height:42px }
+  h2 { font-size:32px }
+  .cards a { padding:16px }
+}
+.heading { align-items:start }
+.facts span,.count span,.down span { display:block; width:fit-content }
+body { text-rendering:geometricPrecision }
+footer { grid-template-columns:100% }
+main { display:flow-root }
+
+/* Размеры текстовых блоков и свободное место перед подвалом в Frame 1. */
+@media(min-width:1920px) {
+  #suppliers { height:300px; margin-bottom:8.55px }
+  .contacts { line-height:58px }
+  nav { width:433.6px; justify-content:space-between; gap:0 }
+  .user>a:first-child { width:21px }
+  .intro { width:861px }
+  .intro .label { align-items:start }
+  .intro .label span { letter-spacing:1.43px; width:202px; white-space:nowrap }
+  .controls { bottom:40.9px }
+  .heading h2 { position:relative; top:-.75px }
+  .heading h2 span { top:.15px }
+  #about h2 span { width:701px }
+  #cargo h2 span { width:584.465px }
+  #suppliers h2 span { width:468.173px }
+  #suppliers h2 { width:463.63px }
+  .cards a:first-child span { width:123px }
+  .cards a:last-child span { width:331px }
+  .cards a span { position:relative; top:-.8px }
+  .facts li:nth-child(2) span { width:206px }
+  .contacts a:nth-child(2) { width:329px }
+  .contacts a:nth-child(3) { width:327px }
+  .contacts a:nth-child(2),.contacts a:nth-child(3) { padding-top:3px; line-height:55px }
+  .legal div span { top:0 }
+  .legal a span { position:relative; top:.65px }
+  .video { width:222px }
+  .cta>span { position:relative; top:-.5px }
+}
+
