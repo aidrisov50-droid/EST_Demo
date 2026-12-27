@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const server=http.createServer((req,res)=>{
   const path=req.url==='/'?'index.html':req.url.slice(1)
-  if(!/^(index.html|style.css|slider.js|assets\/[\w.-]+)$/.test(path)||!fs.existsSync('../'+path)){
+  if(!/^(index.html|style.css|header.js|slider.js|assets\/[\w.-]+)$/.test(path)||!fs.existsSync('../'+path)){
     res.writeHead(404).end()
     return
   }

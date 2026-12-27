@@ -22,11 +22,16 @@ header,nav,.user,.account,.controls,.slider,.video,.label,.contacts,.legal a,#su
   display:flex;
   align-items:center;
 }
+html { scroll-padding-top:100px }
 header {
-  position:absolute; inset:0 0 auto; z-index:2;
+  position:fixed; inset:0 0 auto; z-index:2;
   height:100px; padding:0.906px 5.208333vw 0; gap:23.0104167vw;
   color:white; background:#f8ecf224; backdrop-filter:blur(15px);
   border-bottom:1px solid #ffffff4f; font-size:15px; white-space:nowrap;
+}
+header.is-scrolled {
+  background-color:var(--ink);
+  backdrop-filter:none;
 }
 .logo { width:53px; height:52px; object-fit:cover }
 nav { gap:min(2.198vw,42.2px) }
@@ -113,6 +118,7 @@ a:hover .circle,.circle:hover,.account:hover { border-color:var(--lime) }
   .legal { grid-template-columns:auto auto auto }
 }
 @media (max-width:940px) {
+  html { scroll-padding-top:116px }
   header { flex-wrap:wrap; height:auto; padding:14px 6vw; row-gap:12px }
   nav { order:1; width:100%; justify-content:space-between }
   .hero { height:max(730px,100svh); padding-top:155px }
