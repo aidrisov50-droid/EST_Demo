@@ -42,7 +42,7 @@ nav { gap:min(2.198vw,42.2px) }
 section,footer { padding-inline:6vw }
 .hero {
   position:relative; isolation:isolate; display:flex; align-items:center;
-  height:max(750px,56.25vw); padding-block:118px 120px;
+  height:100vh; height:100dvh; padding-block:118px 120px;
   color:white; background:#153551;
 }
 .photo,.shade { position:absolute; inset:0; width:100%; height:100%; z-index:-1; object-fit:cover }
@@ -152,7 +152,7 @@ a:hover .circle,.circle:hover,.account:hover { border-color:var(--lime) }
   html { scroll-padding-top:116px }
   header { flex-wrap:wrap; height:auto; padding:14px 6vw; row-gap:12px }
   nav { order:1; width:100%; justify-content:space-between }
-  .hero { height:max(730px,100svh); padding-top:155px }
+  .hero { padding-top:155px }
   .down { display:none }
   .heading { grid-template-columns:1fr; gap:24px }
   .heading>div:first-child { padding:0 }
@@ -220,5 +220,27 @@ main { display:flow-root }
   .legal a span { position:relative; top:.65px }
   .video { width:222px }
   .cta>span { position:relative; top:-.5px }
+}
+
+/* Keep the intro between the fixed header and the slider on short screens. */
+@media (max-height:700px) {
+  .hero { padding-block:125px 85px }
+  .intro { gap:12px }
+  h1 { font-size:min(10vw,11dvh,106px) }
+  .lead { font-size:clamp(16px,3dvh,20px); padding:0 }
+  .controls { bottom:16px }
+}
+@media (max-height:530px) {
+  header { height:auto; padding-block:6px; row-gap:4px }
+  header .logo { height:34px; width:35px }
+  .account { padding-block:5px }
+  .hero { padding-block:78px 58px }
+  .intro { gap:6px }
+  h1 { font-size:min(9vw,10dvh) }
+  .lead { font-size:14px; line-height:1.3 }
+  .hero .cta { padding:5px 8px 5px 16px; font-size:14px }
+  .hero .cta i { width:30px; height:30px }
+  .controls { bottom:8px }
+  .controls .circle { width:38px; height:38px }
 }
 
