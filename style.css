@@ -54,7 +54,7 @@ section,footer { padding-inline:6vw }
 .label { gap:10px; text-transform:uppercase; letter-spacing:1.43px; font-size:13px; font-weight:700 }
 h1 { font-size:clamp(54px,5.520833vw,106px); letter-spacing:-.052em; line-height:1.0399434 }
 .lead { width:min(700px,88vw); padding:.89px 0 12.9px; color:#f2f7ff; font-size:clamp(18px,1.302083vw,25px); line-height:1.48 }
-.lead p,.description p,h2 span { display:block; width:fit-content }
+.lead p,.description p,h2 > span { display:block; width:fit-content }
 .cta {
   display:flex; width:fit-content; align-items:center; gap:32px; border-radius:50px;
   padding:11px 12px 11px 26px; background:var(--lime); color:var(--ink); font-weight:700;
@@ -79,7 +79,7 @@ h1 { font-size:clamp(54px,5.520833vw,106px); letter-spacing:-.052em; line-height
 .label i { width:10px; height:10px; background:#80c637; border-radius:50% }
 .heading .label span { position:relative; top:-.75px }
 h2 { font-size:clamp(38px,4vw,76.8px); font-weight:500; line-height:1.069948; letter-spacing:-.05em }
-h2 span { position:relative; top:-.75px }
+h2 > span { position:relative; top:-.75px }
 .description { max-width:1032px; margin-top:24px; font-size:clamp(17px,1.25vw,24px); color:#496175 }
 .cards,.facts { display:grid; grid-auto-columns:1fr; grid-auto-flow:column; gap:2vw; margin-top:min(3.125vw,60px) }
 .facts { list-style:none }
@@ -105,6 +105,37 @@ address { color:#d4deea; font-style:normal }
 nav a:hover,footer a:hover,.video:hover { color:var(--lime) }
 .cta:hover { background:#a7e84a }
 a:hover .circle,.circle:hover,.account:hover { border-color:var(--lime) }
+.word-mask,.word { display:inline-block; vertical-align:bottom }
+.word-mask {
+  overflow:clip;
+  padding:.08em .12em .22em;
+  margin:-.08em -.12em -.22em;
+}
+@keyframes rise {
+  from { opacity:0; transform:translateY(var(--rise, 28px)) }
+}
+@keyframes photo-in {
+  from { opacity:0; transform:scale(1.055) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root { --ease-out:cubic-bezier(.16,1,.3,1) }
+  .pending { opacity:0 }
+  .entering:not(h1,h2),.entering .word {
+    animation:rise 1.2s var(--ease-out) var(--delay, 0ms) backwards;
+  }
+  .word { --rise:120% }
+  .intro h1 .word { animation-delay:calc(90ms + var(--delay)) }
+  .lead,.description { --delay:270ms }
+  .intro .cta,.controls { --delay:390ms }
+  .facts li:nth-child(2),.cards a:nth-child(2),#suppliers .cta { --delay:110ms }
+  .facts li:nth-child(3) { --delay:220ms }
+  .hero { overflow:clip }
+  .hero > .photo.entering { animation:photo-in 1.6s var(--ease-out) backwards }
+  .cards .photo { transition:transform 1.2s var(--ease-out) }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .cards a:hover .photo { transform:scale(1.07) }
+}
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
   a,.circle { transition:color .2s,background-color .2s,border-color .2s }
@@ -173,10 +204,10 @@ main { display:flow-root }
   .intro .label span { letter-spacing:1.43px; width:202px; white-space:nowrap }
   .controls { bottom:40.9px }
   .heading h2 { position:relative; top:-.75px }
-  .heading h2 span { top:.15px }
-  #about h2 span { width:701px }
-  #cargo h2 span { width:584.465px }
-  #suppliers h2 span { width:468.173px }
+  .heading h2 > span { top:.15px }
+  #about h2 > span { width:701px }
+  #cargo h2 > span { width:584.465px }
+  #suppliers h2 > span { width:468.173px }
   #suppliers h2 { width:463.63px }
   .cards a:first-child span { width:123px }
   .cards a:last-child span { width:331px }
